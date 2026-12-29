@@ -2,66 +2,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIRSOFT — Official Website</title>
-<meta name="description" content="AIRSOFT is a competitive multiplayer first-person shooter for PC.">
-<style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-header {
-    padding: 28px 8%;
-    border-bottom: 1px solid #292929;
-    font-weight: 900;
-    letter-spacing: 5px;
-}
-main {
-    min-height: 75vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 12%;
-}
-h1 {
-    font-size: clamp(64px, 12vw, 130px);
-    margin: 0;
-    letter-spacing: -7px;
-}
-.accent { color: #9cc5e6; }
-p {
-    color: #aaa;
-    font-size: 18px;
-    line-height: 1.7;
-    max-width: 650px;
-}
-footer {
-    padding: 30px 8%;
-    border-top: 1px solid #292929;
-    color: #888;
-}
-a { color: #9cc5e6; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Freckles | AIRSOFT</title>
+  <meta name="description" content="Independent game developer working on AIRSOFT, an arcade FPS.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #f5f5f5;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 9vh 8vw;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(4rem, 11vw, 10rem);
+      line-height: .95;
+      letter-spacing: -0.075em;
+      max-width: 900px;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 9%;
+      left: 8%;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .down-arrow {
+      width: 90px;
+      height: 1px;
+      border-top: 1px dotted #777;
+      position: relative;
+    }
+
+    .down-arrow::after {
+      content: "↓";
+      position: absolute;
+      right: -5px;
+      top: -20px;
+      font-size: 25px;
+      color: white;
+    }
+
+    .hero-bottom strong {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 5px;
+    }
+
+    .hero-description {
+      position: absolute;
+      right: 8%;
+      bottom: 9%;
+      max-width: 340px;
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 300;
+      color: #c5c5c5;
+    }
+
+    .hero-description strong {
+      color: white;
+      font-weight: 500;
+    }
+
+    .scroll-text {
+      display: inline-block;
+      margin-top: 15px;
+      color: white;
+      font-style: italic;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .game-section {
+      min-height: 100vh;
+      padding: 120px 8vw 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      border-top: 1px solid #242424;
+    }
+
+    .game-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      letter-spacing: -0.07em;
+      line-height: 1;
+    }
+
+    .game-subtitle {
+      margin-top: 18px;
+      font-family: 'DM Mono', monospace;
+      color: #aaa;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .announcement {
+      margin-top: 100px;
+      max-width: 750px;
+    }
+
+    .announcement-label {
+      font-family: 'DM Mono', monospace;
+      color: #888;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .announcement h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .announcement p {
+      color: #aaa;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .discord-link {
+      display: inline-block;
+      margin-top: 28px;
+      color: white;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      font-size: 15px;
+      transition: opacity .2s;
+    }
+
+    .discord-link:hover {
+      opacity: .6;
+    }
+
+    .platforms {
+      margin-top: 85px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+      line-height: 2.5;
+      color: #888;
+    }
+
+    footer {
+      border-top: 1px solid #242424;
+      padding: 30px 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: #777;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+    }
+
+    footer a {
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 22px;
+      transition: color .2s;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        min-height: 100svh;
+        padding: 12vh 7vw;
+        align-items: flex-start;
+      }
+
+      .hero-title {
+        font-size: clamp(4rem, 16vw, 7rem);
+        margin-top: 15vh;
+      }
+
+      .hero-bottom {
+        left: 7%;
+        bottom: 24%;
+      }
+
+      .hero-description {
+        left: 7%;
+        right: 7%;
+        bottom: 7%;
+        max-width: 400px;
+        font-size: 14px;
+      }
+
+      .game-section {
+        padding: 100px 7vw 50px;
+      }
+
+      .announcement {
+        margin-top: 75px;
+      }
+
+      .platforms {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      footer {
+        padding: 25px 7vw;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      footer a {
+        margin-left: 0;
+        margin-right: 18px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>AIRSOFT</header>
-<main>
-    <h1>PLAY <span class="accent">AIRSOFT.</span></h1>
-    <p>
-        AIRSOFT is an upcoming competitive multiplayer first-person
-        shooter for PC. Build your squad, choose your gadgets,
-        and compete in fast-paced battles.
-    </p>
-    <p>More information coming soon.</p>
-</main>
-<footer>
-    © 2026 AIRSOFT. All rights reserved.
-    <br><br>
-    <a href="/privacy">Privacy Policy</a>
-</footer>
+
+  <section class="hero">
+    <h1 class="hero-title">
+      <span>hi, im</span>
+      <span>freckles</span>
+    </h1>
+
+    <div class="hero-bottom">
+      <div class="down-arrow"></div>
+      <strong>AIRSOFT</strong>
+    </div>
+
+    <div class="hero-description">
+      I'm an Indie Dev Dedicated to My First Game
+      <strong>"AIRSOFT"</strong>, an Arcade FPS.
+      <br>
+      <a href="#airsoft" class="scroll-text">scroll down to learn more</a>
+    </div>
+  </section>
+
+  <section class="game-section" id="airsoft">
+    <h2 class="game-title">AIRSOFT</h2>
+    <p class="game-subtitle">An FPS Arcade Shooter</p>
+
+    <div class="announcement">
+      <div class="announcement-label">Development Update</div>
+
+      <h2>The Game is Currently in Development</h2>
+
+      <p>
+        Closed Beta is Planned to Start December of 2026 to Early 2027.
+        <br>
+        Join the Discord to Play the Beta.
+      </p>
+
+      <a class="discord-link" href="https://discord.gg/DsKqS38rS" target="_blank" rel="noopener noreferrer">
+        Click here to join the Discord
+      </a>
+    </div>
+
+    <div class="platforms">
+      XBOX SERIES X/S &nbsp; | &nbsp; PS5 &nbsp; | &nbsp; STEAM &nbsp; | &nbsp; EPIC GAMES
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 FRECKLES</span>
+
+    <div>
+      <a href="mailto:frecklesyoutube@gmail.com">Terms &amp; Support</a>
+      <a href="/privacy/">Privacy Policy</a>
+    </div>
+  </footer>
+
 </body>
 </html>
